@@ -395,6 +395,10 @@ figure.alt figcaption > b{font-family:var(--f-head);font-size:1.02rem;display:fl
 .lalt span b{transform:rotate(-45deg)}
 .lleg li.altli{color:#a6550a}
 @media print{.alts{break-inside:auto}}
+span.pin{display:inline-flex;align-items:center;justify-content:center;min-width:1.5em;height:1.5em;padding:0 .3em;box-sizing:border-box;border-radius:999px;background:#15212e;color:#fff;font:700 .74rem/1 system-ui,sans-serif;vertical-align:1px;margin-right:2px;border:1.5px solid #fff;box-shadow:0 0 0 1px #15212e55;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+span.pin.bed{background:#4f7a66}
+.addr ol{list-style:none;padding-left:.2em}
+.addr li:not(:has(span.pin))::before{content:"•";display:inline-block;width:1.5em;text-align:center;margin-right:2px;color:var(--muted,#888)}
 .andrew{display:inline-block;background:#fff1c9;color:#6b4a00;border:1px solid #e3b54d;border-radius:999px;padding:0 8px;font-size:.78rem;font-weight:700;line-height:1.5;vertical-align:1px;white-space:nowrap}
 .zwd{background:var(--ok-bg);border-left:4px solid var(--euc);padding:8px 12px;border-radius:4px;font-size:.93rem;margin:12px 0}
 ul.zw{margin:.4em 0 1.2em;padding-left:1.2em}ul.zw li{margin:.35em 0}
