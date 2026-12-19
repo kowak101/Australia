@@ -379,7 +379,56 @@ figure.has-live > img{display:none}
   #v-dzien,#v-godziny,#v-mapy,#v-noclegi,#v-atrakcje,#v-swieta,#v-praktyczne{break-before:page}
   body.p-godziny #v-godziny{break-before:auto}
   .chk li input{display:none}
+  .chk li,.chk.js li{grid-template-columns:24mm minmax(0,1fr)!important;gap:2px 10px}
+  .chk li .when{grid-column:1!important}
+  .chk li > span:last-child{grid-column:2!important}
+  .chk li.nowhen{grid-template-columns:minmax(0,1fr)!important}
+  .chk li.nowhen > span:last-child{grid-column:1!important}
 }
+
+/* ===== short PDF: one day = one sheet (print=skrot) ===== */
+#kartki{display:none}
+body.p-skrot #kartki{width:190mm;margin:0 auto;display:block;background:#fff;color:#15212e;font-size:9pt;line-height:1.32}
+body.p-skrot > *:not(#kartki){display:none!important}
+.sk-page{height:1000px;overflow:hidden;box-sizing:border-box;break-after:page;page-break-after:always;position:relative}
+.sk-page:last-child{break-after:auto;page-break-after:auto}
+.sk-in{display:flex;flex-direction:column;gap:6px}
+.sk-hd{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:end;border-bottom:2px solid #15212e;padding-bottom:5px}
+.sk-date{font:800 25pt/1 var(--f-head);color:#1d6a86}
+.sk-date small{display:block;font:600 8pt var(--f-mono);color:#566373;text-transform:uppercase;letter-spacing:.04em;margin-top:3px}
+.sk-hd h3{font:700 12.5pt/1.2 var(--f-head);margin:0}
+.sk-base{font-size:8.5pt;color:#4f7a66;font-weight:700}
+.sk-legs{font:600 8pt var(--f-mono);color:#566373}
+.sk-legs b{color:#15212e}
+.sk-map{display:block;width:100%;height:var(--skmap,11cm);object-fit:contain;object-position:center;border:1px solid #d7dfdc;border-radius:4px;background:#f5f7f6}
+#kartki .zwd{font-size:.95em;margin:0;padding:4px 8px}
+#kartki .sched{display:grid;grid-template-columns:40px minmax(0,1fr);gap:3px 8px;margin:0;padding:0;border:0;font-size:var(--skf,9pt)}
+#kartki .sched > div{padding:0;margin:0}
+#kartki .sched .t{font:700 .92em var(--f-mono);color:#1d6a86}
+#kartki .sched .drive{color:#566373}
+#kartki a.gm,#kartki .links,#kartki .zwd a{display:none}
+#kartki a{color:inherit;text-decoration:none}
+.sk-sub{display:flex;justify-content:space-between;font:700 8pt var(--f-mono);color:#566373;border-bottom:1px solid #d7dfdc;padding-bottom:3px}
+#kartki .addr{columns:2;column-gap:16px;font-size:var(--ska,8pt);padding:6px 8px;margin:0}
+#kartki .addr h5{font-size:1em;margin:0 0 2px;break-after:avoid}
+#kartki .addr ol{margin:0 0 4px;font-size:1em}
+#kartki .addr li{margin:1px 0;break-inside:avoid}
+#kartki .food{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:8pt;margin:0}
+#kartki .food > div{padding:5px 7px}
+#kartki .food h5{font-size:8.5pt;margin:0 0 2px}
+.sk-th{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.sk-th figure{margin:0;break-inside:avoid}
+.sk-th img{display:block;width:100%;height:2.8cm;object-fit:cover;border-radius:3px}
+.sk-th figcaption{font-size:6.8pt;line-height:1.25;color:#566373;margin-top:2px}
+.sk-var{font-size:8pt;border-left:3px solid #d97814;padding:3px 8px;background:#fdf4e0}
+.sk-var b{color:#a6550a}
+.sk-foot{position:absolute;left:0;right:0;bottom:0;font:600 7pt var(--f-mono);color:#8a96a3;display:flex;justify-content:space-between;border-top:1px solid #d7dfdc;padding-top:3px}
+.sk-cover h1{font:800 24pt/1.1 var(--f-head);margin:0 0 4px}
+.sk-cover .lead{font-size:9.5pt;color:#566373;margin:0 0 6px}
+#kartki ol.sk{font-size:var(--skc,8.5pt);margin:0}
+#kartki ol.sk li{padding:3px 0}
+#kartki .nocleg{font-size:.92em}
+.sk-cover .callout{font-size:var(--skc,8.5pt);padding:6px 9px}
 /* proposals per day */
 .alts{background:var(--note-bg);border:1px solid var(--line);border-left:4px solid #d97814;border-radius:0 8px 8px 0;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
 .alts h4{font-size:1.1rem;color:#a6550a}
@@ -555,7 +604,7 @@ ul.zw{margin:.4em 0 1.2em;padding-left:1.2em}ul.zw li{margin:.35em 0}
     <p><b>Aplikacja na telefonie:</b> otwórz w telefonie stronę <a href="https://kowak101.github.io/Australia/" target="_blank" rel="noopener">kowak101.github.io/Australia</a>. <b>iPhone (Safari):</b> przycisk Udostępnij (kwadrat ze strzałką), potem „Do ekranu początkowego”. <b>Android (Chrome):</b> menu ⋮, potem „Zainstaluj aplikację” albo „Dodaj do ekranu głównego”. Na ekranie pojawi się ikona z kontynentem Australii, a przewodnik otworzy się jak zwykła aplikacja.</p>
     <div id="offline-tools" hidden><p><button type="button" class="btn" id="btn-install" hidden>Zainstaluj aplikację</button> <button type="button" class="btn" id="btn-offline">Zapisz cały przewodnik offline (ok. 30 MB)</button></p><p id="offline-status" class="muted">Zróbcie to na Wi-Fi przed wylotem. Potem przewodnik, zdjęcia i mapy działają bez internetu. Po każdej aktualizacji przewodnika kliknijcie jeszcze raz.</p></div>
     <p><b>Bez internetu:</b> mapy pokazują się wtedy jako obrazki, bez przybliżania. Linki „mapa ↗” otwierają Google Maps, które bez sieci działa tylko na pobranych obszarach. Przed wylotem pobierzcie w aplikacji Google Maps mapy offline (zdjęcie profilowe, „Mapy offline”, „Wybierz własną mapę”): Melbourne z Great Ocean Road, wybrzeże od Lakes Entrance do Sydney, Góry Błękitne i Jervis Bay.</p>
-    <p><b>PDF zamiast internetu:</b> <a class="pdf" href="Australia-przewodnik.pdf" target="_blank" rel="noopener">PDF: cały przewodnik</a> · <a class="pdf2" href="Australia-godzina-po-godzinie.pdf" target="_blank" rel="noopener">PDF: godzina po godzinie</a>. Pobierzcie oba pliki do telefonu: na iPhonie „Zachowaj w Pliki”, na Androidzie zapiszą się w „Pobrane”. Otwierają się bez internetu.</p>
+    <p><b>PDF zamiast internetu:</b> <a class="pdf" href="Australia-przewodnik.pdf" target="_blank" rel="noopener">PDF: cały przewodnik</a> · <a class="pdf2" href="Australia-godzina-po-godzinie.pdf" target="_blank" rel="noopener">PDF: godzina po godzinie</a> · <a class="pdf3" href="Australia-skrot.pdf" target="_blank" rel="noopener">PDF: skrót, 1 dzień = 1 kartka</a>. Pobierzcie pliki do telefonu: na iPhonie „Zachowaj w Pliki”, na Androidzie zapiszą się w „Pobrane”. Otwierają się bez internetu.</p>
   </div>
 </div></section>
 </div>
@@ -2294,7 +2343,7 @@ ul.zw{margin:.4em 0 1.2em;padding-left:1.2em}ul.zw li{margin:.35em 0}
   if(saved) st.textContent="Zapisano offline "+new Date(+saved).toLocaleString("pl-PL")+". Po aktualizacji przewodnika kliknijcie jeszcze raz.";
   sb.addEventListener("click",function(){
     sb.disabled=true;
-    var set={"./":1,"index.html":1,"mapdata.js":1,"manifest.webmanifest":1,"icon-192.png":1,"icon-512.png":1,"Australia-godzina-po-godzinie.pdf":1};
+    var set={"./":1,"index.html":1,"mapdata.js":1,"manifest.webmanifest":1,"icon-192.png":1,"icon-512.png":1,"Australia-godzina-po-godzinie.pdf":1,"Australia-skrot.pdf":1};
     document.querySelectorAll("img").forEach(function(i){var s=i.getAttribute("src"); if(s && !/^(data:|https?:)/.test(s)) set[s]=1});
     var list=Object.keys(set), done=0, fail=0, i=0;
     caches.open("au-v1").then(function(c){
@@ -2529,6 +2578,61 @@ ul.zw{margin:.4em 0 1.2em;padding-left:1.2em}ul.zw li{margin:.35em 0}
     document.querySelectorAll(".view").forEach(function(s){ s.hidden = false; });
     document.querySelectorAll("img").forEach(function(i){ i.removeAttribute("srcset"); i.removeAttribute("sizes"); var s = i.getAttribute("src"); if (s && s.indexOf("img/") === 0 && s.indexOf("img/m/") !== 0) i.src = "img/pdf/" + s.slice(4); });
   }
+
+  // ---------- short PDF: one day = one sheet (2 pages)
+  function buildKartki(){
+    var host = document.createElement("div"); host.id = "kartki"; document.body.insertBefore(host, document.body.firstChild);
+    var tot = document.querySelectorAll("article.day").length, pageNo = 0;
+    function page(title){ var p = document.createElement("div"); p.className = "sk-page"; var inr = document.createElement("div"); inr.className = "sk-in"; p.appendChild(inr);
+      pageNo++; var f = document.createElement("div"); f.className = "sk-foot"; f.innerHTML = "<span>Australia 2026/27 · skrót</span><span>" + (title || "") + " · str. " + pageNo + "</span>"; p.appendChild(f); host.appendChild(p); return inr; }
+    function cl(el){ if (!el) return null; var c = el.cloneNode(true); c.removeAttribute("id"); c.querySelectorAll("[id]").forEach(function(x){ x.removeAttribute("id"); }); c.querySelectorAll("img").forEach(function(i){ i.loading = "eager"; }); return c; }
+    // cover (2 pages, so every day starts on the front of a sheet)
+    var c1 = page("Plan w skrócie"); c1.parentNode.classList.add("sk-cover");
+    var h1 = document.querySelector(".hero h1"); c1.insertAdjacentHTML("beforeend", "<h1>" + (h1 ? h1.innerHTML : "Australia") + "</h1><p class=\"lead\">Skrót: jeden dzień na jednej kartce (dwie strony). Numery w kółkach to punkty na mapie dnia, zielone kółko to nocleg. Warianty, zdjęcia i pełne opisy są w pełnym przewodniku i w aplikacji.</p>");
+    var sk = document.querySelector("ol.sk"); if (sk) c1.appendChild(cl(sk));
+    var c2 = page("Kontakty"); c2.parentNode.classList.add("sk-cover");
+    var kont = document.getElementById("kontakty"); if (kont) { var w = kont.querySelector(".wrap") || kont; Array.prototype.forEach.call(w.children, function(ch){ c2.appendChild(cl(ch)); }); }
+    document.querySelectorAll("article.day").forEach(function(a){
+      var body = a.querySelector(".body"); if (!body) return;
+      var date = (a.querySelector("aside .date") || {}).textContent || "", dow = (a.querySelector("aside .dow") || {}).textContent || "";
+      var base = a.querySelector("aside .base"), h3 = body.querySelector(":scope > h3");
+      var p1 = page(date);
+      var hd = document.createElement("div"); hd.className = "sk-hd";
+      hd.innerHTML = "<div class=\"sk-date\">" + date + "<small>" + dow + "</small></div><div></div>";
+      var right = hd.lastChild; if (h3) right.appendChild(cl(h3));
+      if (base) { var b = document.createElement("div"); b.className = "sk-base"; b.textContent = base.textContent.replace(/^Nocleg/, "Nocleg: "); right.appendChild(b); }
+      p1.appendChild(hd);
+      var legs = body.querySelectorAll(":scope > .legs .leg"); if (legs.length) { var lg = document.createElement("div"); lg.className = "sk-legs"; lg.innerHTML = Array.prototype.map.call(legs, function(l){ return l.innerHTML; }).join(" &nbsp;·&nbsp; "); p1.appendChild(lg); }
+      var mi = body.querySelector(":scope > figure.daymap img"); if (mi) { var m = document.createElement("img"); m.className = "sk-map"; m.src = mi.getAttribute("src"); m.alt = mi.alt; p1.appendChild(m); }
+      var z = body.querySelector(":scope > .zwd"); if (z) p1.appendChild(cl(z));
+      var sc = body.querySelector(":scope > .sched"); if (sc) p1.appendChild(cl(sc));
+      var p2 = page(date);
+      var sub = document.createElement("div"); sub.className = "sk-sub"; sub.innerHTML = "<span>" + date + " " + dow + "</span><span>" + (h3 ? h3.textContent : "") + "</span>"; p2.appendChild(sub);
+      var ad = body.querySelector(":scope > .addr"); if (ad) p2.appendChild(cl(ad));
+      var fd = body.querySelector(":scope > .food"); if (fd) p2.appendChild(cl(fd));
+      var th = document.createElement("div"); th.className = "sk-th";
+      Array.prototype.slice.call(body.querySelectorAll(":scope > .photos img, :scope > .gal img"), 0, 8).forEach(function(i){
+        var f = document.createElement("figure"), im = document.createElement("img"); im.src = i.getAttribute("src"); im.alt = i.alt; f.appendChild(im);
+        var cap = document.createElement("figcaption"); cap.textContent = (i.alt || "").replace(/\s*\(.*$/, "").slice(0, 70); f.appendChild(cap); th.appendChild(f); });
+      if (th.children.length) p2.appendChild(th);
+      var vars = Array.prototype.map.call(body.querySelectorAll(":scope > .callout h4, :scope > .callout.ok h4"), function(x){ return x.textContent; });
+      var alts = Array.prototype.map.call(body.querySelectorAll(":scope .alts figcaption > b"), function(x){ return x.textContent.trim(); });
+      if (vars.length || alts.length) { var v = document.createElement("div"); v.className = "sk-var"; v.innerHTML = (vars.length ? "<b>Warianty i opcje:</b> " + vars.join("; ") + ". " : "") + (alts.length ? "<b>Do rozważenia:</b> " + alts.join(", ") + "." : "") + " Szczegóły w pełnym przewodniku."; p2.appendChild(v); }
+    });
+    // shrink to fit: map first, then fonts, then thumbnails
+    function fit(){
+      host.querySelectorAll(".sk-page").forEach(function(p){
+        var inr = p.querySelector(".sk-in"), lim = p.clientHeight - 22, guard = 0;
+        var steps = [["--skmap", 11, 4, 0.5, "cm"], ["--skf", 9, 7.4, 0.2, "pt"], ["--ska", 8, 6.8, 0.2, "pt"], ["--skc", 8.5, 6.8, 0.2, "pt"]];
+        steps.forEach(function(s){ var v = s[1]; while (inr.scrollHeight > lim && v - s[3] >= s[2] - 1e-6 && guard++ < 200) { v -= s[3]; p.style.setProperty(s[0], v.toFixed(2) + s[4]); } });
+        var th = p.querySelectorAll(".sk-th figure"); for (var k = th.length - 1; k >= 4 && inr.scrollHeight > lim; k--) th[k].remove();
+        if (inr.scrollHeight > lim) { inr.style.zoom = (lim / inr.scrollHeight).toFixed(3); p.setAttribute("data-zoom", inr.style.zoom); }
+      });
+    }
+    fit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    window.addEventListener("load", fit);
+  }
+  if (pm === "skrot") buildKartki();
   window.addEventListener("beforeprint", function(){ prep(); document.querySelectorAll(".view").forEach(function(s){ s.hidden = false; }); });
   window.addEventListener("afterprint", function(){ cur = null; route(); });
 }
