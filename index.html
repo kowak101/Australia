@@ -2452,7 +2452,7 @@ ul.zw{margin:.4em 0 1.2em;padding-left:1.2em}ul.zw li{margin:.35em 0}
   });
 
   // ---------- interactive maps (only where the page can load map tiles)
-  if (window.LIVE_MAPS && window.L && window.MAPDATA && !pm && "IntersectionObserver" in window) {
+  if (window.LIVE_MAPS && navigator.onLine !== false && window.L && window.MAPDATA && !pm && "IntersectionObserver" in window) {
     var coarse = window.matchMedia && matchMedia("(pointer: coarse)").matches;
     var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { io.unobserve(e.target); buildMap(e.target); } }); }, { rootMargin: "300px" });
     document.querySelectorAll("figure.daymap img, .mapbox img").forEach(function(img){
@@ -2471,7 +2471,11 @@ ul.zw{margin:.4em 0 1.2em;padding-left:1.2em}ul.zw li{margin:.35em 0}
     var d = window.MAPDATA[wrap.dataset.key], box = wrap.querySelector(".lmap");
     var map = L.map(box, { scrollWheelZoom: false, dragging: !coarse, tap: false });
     map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "&copy; OpenStreetMap" }).addTo(map);
+    var tl = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "&copy; OpenStreetMap" }).addTo(map);
+    // no internet (tiles fail): go back to the static map picture
+    var tOk = 0, tBad = 0;
+    tl.on("tileload", function(){ tOk++; });
+    tl.on("tileerror", function(){ tBad++; if (tBad >= 3 && !tOk && wrap.parentNode) { var fig = wrap.parentNode, ol = fig.querySelector("ol.lleg"); try { map.remove(); } catch (e) {} if (ol) ol.remove(); wrap.remove(); fig.classList.remove("has-live"); document.documentElement.style.overflow = ""; } });
     var pts = [], col = d.long ? "#b4412f" : "#1d6a86";
     (d.routes || []).forEach(function(r){ L.polyline(r, { color: "#fff", weight: 8, opacity: .9 }).addTo(map); L.polyline(r, { color: col, weight: 4.5 }).addTo(map); pts = pts.concat(r); });
     (d.dashes || []).forEach(function(r){ L.polyline(r, { color: "#d99a1e", weight: 4, dashArray: "6 8" }).addTo(map); pts = pts.concat(r); });
