@@ -1,0 +1,17 @@
+{
+  "name": "Australia 2026/27 – przewodnik rodzinny",
+  "short_name": "Australia",
+  "description": "Rodzinny przewodnik po Australii: plan dzień po dniu, mapy, adresy i zdjęcia.",
+  "lang": "pl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7f6",
+  "theme_color": "#1d6a86",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
